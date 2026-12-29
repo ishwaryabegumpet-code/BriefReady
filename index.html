@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BriefReady turns vague project requests into clear, editable project briefs.">
+  <title>BriefReady — Turn unclear into actionable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">B</span><span>BriefReady</span></a>
+    <div class="top-actions"><span class="team-tag">A CLARIVO product</span><span class="status-dot"></span><span class="status-text">Workspace ready</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✦</span> FROM VAGUE TO CLEAR</div>
+      <h1>Good projects start<br><span>with clear briefs.</span></h1>
+      <p class="hero-copy">Paste a project request. Get the requirements, open decisions, deliverables, and client questions in one editable brief.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="input-panel panel">
+        <div class="panel-heading"><div><span class="step">01</span><h2>Paste the project request</h2></div><span class="tiny-label">YOUR INPUT</span></div>
+        <p class="muted">Use the original message from a client, email, or chat. The more context you provide, the more useful the brief will be.</p>
+        <label class="sr-only" for="requestText">Project request</label>
+        <textarea id="requestText" maxlength="12000" placeholder="Example: We need a website for our coaching centre. It should look modern and be easy to use. Students should be able to see courses and contact us. We need it soon."></textarea>
+        <div class="input-footer"><span id="charCount">0 / 12,000 characters</span><button id="sampleBtn" class="text-button" type="button">Load sample request ↗</button></div>
+        <div class="action-row"><button id="analyzeBtn" class="primary-button" type="button"><span>✦</span> Generate project brief <span class="button-arrow">→</span></button><span class="privacy-note">Your text is processed for this brief.</span></div>
+        <div id="errorBox" class="error-box" role="alert" hidden></div>
+      </div>
+
+      <div class="result-area" id="resultArea" hidden>
+        <div class="result-top"><div><span class="step">02</span><h2>Your project brief</h2><p class="muted">Review and edit the draft before sharing it.</p></div><div class="result-actions"><span id="modePill" class="mode-pill">Analysis</span><button id="copyAllBtn" class="secondary-button" type="button">Copy full brief</button></div></div>
+        <div class="brief-card panel">
+          <div class="brief-title-row"><div><div class="tiny-label">DRAFT PROJECT BRIEF</div><h3 id="briefTitle" contenteditable="true" spellcheck="false">Project brief</h3></div><span class="edit-hint">✎ Click text to edit</span></div>
+          <div class="summary-block"><label>PROJECT SUMMARY</label><p id="summaryText" class="editable" contenteditable="true"></p></div>
+          <div class="section-grid">
+            <section class="brief-section confirmed-section"><div class="section-title"><span class="section-icon">✓</span><h4>Confirmed requirements</h4><span id="confirmedCount" class="count"></span></div><p class="section-help">Explicitly stated in the original request.</p><div id="confirmedList" class="item-list"></div></section>
+            <section class="brief-section unclear-section"><div class="section-title"><span class="section-icon">?</span><h4>Unclear wording</h4><span id="unclearCount" class="count"></span></div><p class="section-help">Phrases that need a more precise definition.</p><div id="unclearList" class="item-list"></div></section>
+          </div>
+          <section class="brief-section missing-section"><div class="section-title"><span class="section-icon">＋</span><h4>Decisions still missing</h4><span id="missingCount" class="count"></span></div><p class="section-help">Important details that have not yet been specified.</p><div id="missingList" class="item-list"></div></section>
+          <section class="brief-section"><div class="section-title"><span class="section-icon deliver-icon">☷</span><h4>Deliverables checklist</h4><span id="deliverableCount" class="count"></span></div><p class="section-help">Edit the items and tick them off as they are agreed or completed.</p><div id="deliverablesList" class="check-list"></div></section>
+          <section class="brief-section questions-section"><div class="section-title"><span class="section-icon question-icon">?</span><h4>Questions for the client</h4><span id="questionCount" class="count"></span></div><p class="section-help">Resolve these before work begins.</p><div id="questionsList" class="item-list"></div></section>
+          <details class="original-request"><summary>View original request</summary><blockquote id="originalText"></blockquote></details>
+          <div class="brief-footer"><span>BriefReady · CLARIVO</span><span>Review all AI-generated content before relying on it.</span></div>
+        </div>
+        <div class="bottom-actions"><button id="copyAllBottom" class="primary-button" type="button">Copy editable brief ↗</button><button id="startOverBtn" class="secondary-button" type="button">Start a new brief</button><span id="copyFeedback" aria-live="polite"></span></div>
+      </div>
+    </section>
+    <footer><span>BriefReady</span><span>Turn unclear requests into clear next steps.</span><span>Built by CLARIVO</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
